@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HelpTrack — Sistem Manajemen Logistik Bencana Bali</title>
+<meta name="description" content="HelpTrack — Platform manajemen logistik bencana terpadu untuk Provinsi Bali. Laporkan bencana, kirim bantuan, dan koordinasi relawan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<!-- ═══ GLOBAL NAV ═══ -->
+<nav class="global-nav" id="global-nav">
+  <div class="nav-inner">
+    <a href="#/" class="nav-logo">
+      <div class="logo-icon">HT</div>
+      <span class="logo-text">HelpTrack</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="#/peta" class="nav-link">Peta Bencana</a>
+      <a href="#/laporan" class="nav-link" id="nav-laporan">Laporkan Bencana</a>
+      <a href="#/cek-laporan" class="nav-link">Cek Laporan</a>
+      <div class="nav-divider"></div>
+      <div id="nav-auth-area"></div>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#/" class="mobile-nav-link">Beranda</a>
+    <a href="#/peta" class="mobile-nav-link">Peta Bencana</a>
+    <a href="#/laporan" class="mobile-nav-link">Laporkan Bencana</a>
+    <a href="#/cek-laporan" class="mobile-nav-link">Cek Laporan</a>
+    <div id="mobile-nav-auth"></div>
+  </div>
+</nav>
+
+<!-- ═══ PAGES ═══ -->
+<div id="app">
+
+  <!-- Page: Landing -->
+  <div id="page-landing" class="page"></div>
+
+  <!-- Page: Login -->
+  <div id="page-login" class="page"></div>
+
+  <!-- Page: Register -->
+  <div id="page-register" class="page"></div>
+
+  <!-- Page: Forgot Password -->
+  <div id="page-forgot-password" class="page"></div>
+
+  <!-- Page: Laporan (4-step wizard) -->
+  <div id="page-laporan" class="page"></div>
+
+  <!-- Page: Peta Bencana -->
+  <div id="page-peta" class="page"></div>
+
+  <!-- Page: Detail Bencana -->
+  <div id="page-detail" class="page"></div>
+
+  <!-- Page: Cek Laporan -->
+  <div id="page-cek-laporan" class="page"></div>
+
+  <!-- Page: Admin Dashboard -->
+  <div id="page-admin" class="page page-sidebar"></div>
+
+  <!-- Page: Admin Review -->
+  <div id="page-admin-review" class="page page-sidebar"></div>
+
+  <!-- Page: Donatur Dashboard -->
+  <div id="page-donatur" class="page page-sidebar"></div>
+
+  <!-- Page: Relawan Dashboard -->
+  <div id="page-relawan" class="page page-sidebar"></div>
+
+  <!-- Page: Relawan Lokasi Tasks -->
+  <div id="page-relawan-lokasi" class="page page-sidebar"></div>
+
+</div>
+
+<!-- ═══ GLOBAL TOAST ═══ -->
+<div id="toast-container"></div>
+
+<!-- ═══ MODAL OVERLAY ═══ -->
+<div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+  <div id="modal-box" class="modal-box" onclick="event.stopPropagation()">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ═══ DONASI BOTTOM SHEET ═══ -->
+<div id="donasi-sheet-overlay" class="sheet-overlay" onclick="closeDonasi()">
+  <div id="donasi-sheet" class="sheet-box" onclick="event.stopPropagation()">
+    <div class="sheet-handle"></div>
+    <div id="donasi-content"></div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

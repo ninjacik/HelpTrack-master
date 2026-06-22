@@ -1,0 +1,18 @@
+{
+  "name": "helptrack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "build": "vite build --configLoader runner",
+    "preview": "vite preview --configLoader runner"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "supabase": "^2.107.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
